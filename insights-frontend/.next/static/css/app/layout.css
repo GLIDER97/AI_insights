@@ -1031,6 +1031,9 @@ video {
 .w-px {
   width: 1px;
 }
+.w-1\/5 {
+  width: 20%;
+}
 .min-w-0 {
   min-width: 0px;
 }

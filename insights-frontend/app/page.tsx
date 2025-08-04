@@ -215,7 +215,7 @@ export default function DataChatApp() {
   return (
     <div className="flex h-screen bg-[#0d1117] text-white">
       {/* Sidebar */}
-      <div className="w-[250px] bg-[#0d1117] border-r border-gray-800 flex flex-col">
+<div className="w-1/5 bg-[#0d1117] border-r border-gray-800 flex flex-col">
         {/* Logo */}
         <div className="p-6 border-b border-gray-800">
           <h1 className="text-2xl font-bold text-[#2dd4bf]">Insights</h1>

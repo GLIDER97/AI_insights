@@ -1,16 +1,42 @@
+# --- FastAPI stack (pinned) ---
 fastapi==0.103.1
 uvicorn==0.23.2
+gunicorn>=22.0.0          # Railway production server
+
+# --- Environment & utilities ---
 python-dotenv
+pydantic                  # let pip resolve compatible version
+
+# --- Data & ML ---
 pandas
 numpy
 scikit-learn
-plotly
-apscheduler  # For scheduled cleanup tasks
 
-# Let pip resolve compatible versions for these:
+# --- Visualization ---
+plotly
+kaleido>=0.2.1            # static Plotly exports
+
+# --- LangChain / LLM stack (latest compatible) ---
 openai
 langchain
 langchain-core
 langchain-openai
 langgraph
-pydantic
+langchain-experimental
+
+# --- Database & async drivers ---
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+aiosqlite>=0.20.0         # async SQLite
+
+# --- Security & uploads ---
+passlib[bcrypt]
+python-multipart
+python-jose[cryptography]>=3.3.0   # JWT helpers
+
+# --- HTTP clients & async helpers ---
+httpx>=0.27.0
+aiofiles>=23.2.0
+
+# --- Scheduling ---
+apscheduler               # your existing cleanup tasks
