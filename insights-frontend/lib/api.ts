@@ -25,17 +25,16 @@ export async function sendChat(question: string, username = "guest") {
 
   if (!res.ok) {
     const errorText = await res.text();
-    if (!errorText || errorText === '{\'detail\': \'\'}' || errorText === '{"detail": ""}') {
+    // Handle empty or malformed error responses
+    if (
+      !errorText ||
+      errorText === '{"detail": ""}' ||
+      errorText === "{'detail': ''}"
+    ) {
       throw new Error("Server error occurred. Please try again later.");
     }
     throw new Error(errorText);
   }
 
-  return res.json();
-}
-
-    throw new Error(errorText);
-  }
-  
   return res.json();
 }
