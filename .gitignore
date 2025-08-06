@@ -9,8 +9,7 @@ env/
 venv/
 .venv/
 
-# Database files
-users.db
+
 
 # Node.js
 node_modules/
