@@ -8,10 +8,11 @@ import { Textarea } from "@/components/ui/textarea"
 import { UploadCloud, Send, FileText } from "lucide-react"
 import { uploadCsv, sendChat } from "@/lib/api"
 
-// ... (keep your entire logic and state setup untouched)
-
 export default function DataChatApp() {
-  // All your useState, useEffect, handlers, etc. remain unchanged
+  const dropZoneRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // You should also include all other useState, useEffect, and handler logic here
 
   return (
     <div className="flex flex-col md:flex-row h-screen bg-[#0d1117] text-white">
