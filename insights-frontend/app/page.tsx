@@ -331,7 +331,7 @@ export default function DataChatApp() {
         <div className="p-3 md:p-4 border-t border-gray-800 space-y-2 md:space-y-3">
           <p className="text-xs md:text-sm text-gray-400">Guest (session-only)</p>
           <Button
-            onClick={() => (window.location.href = "/waitlist")}
+            onClick={() => window.open("https://circlebunch.com/waitlist/", "_blank")}
             className="w-full bg-[#2dd4bf] hover:bg-[#2dd4bf]/80 text-black text-xs md:text-sm"
             size="sm"
           >
@@ -357,7 +357,7 @@ export default function DataChatApp() {
             <h1 className="text-xl font-bold text-[#2dd4bf]">Insights</h1>
             <div className="flex items-center space-x-2">
               <Button
-                onClick={() => (window.location.href = "/waitlist")}
+                onClick={() => window.open("https://circlebunch.com/waitlist/", "_blank")}
                 size="sm"
                 className="bg-[#2dd4bf] hover:bg-[#2dd4bf]/80 text-black text-xs"
               >
