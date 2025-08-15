@@ -34,6 +34,21 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="dark">
+      <head>
+        {/* Microsoft Clarity */}
+        <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(c,l,a,r,i,t,y){
+                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", "sv9o7y58ff");
+            `,
+          }}
+        />
+      </head>
       <body className={inter.className} suppressHydrationWarning>{children}</body>
     </html>
   )
