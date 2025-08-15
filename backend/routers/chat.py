@@ -135,7 +135,7 @@ def chat_with_data(req: ChatRequest):
         
         try:
             suggestion_response = client.chat.completions.create(
-                model="gpt-4",
+                model="gpt-4o",
                 messages=[{"role": "system", "content": "You are a helpful data analyst"},
                          {"role": "user", "content": suggestion_prompt}]
             )
