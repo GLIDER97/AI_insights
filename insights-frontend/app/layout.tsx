@@ -35,6 +35,15 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-92J9R7CT0S"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-92J9R7CT0S');
+        </script>
         {/* Microsoft Clarity */}
         <script
           type="text/javascript"
