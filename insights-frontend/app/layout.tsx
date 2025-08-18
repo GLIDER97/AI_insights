@@ -2,7 +2,6 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
-import { cleanupCharts } from "@/lib/cleanup"
 import Script from "next/script"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -25,14 +24,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  
-  // Add cleanup on page load/reload
-  if (typeof window !== 'undefined') {
-    window.addEventListener('beforeunload', () => {
-      cleanupCharts();
-    });
-  }
-
   return (
     <html lang="en" className="dark">
       <head>
@@ -49,20 +40,16 @@ export default function RootLayout({
             gtag('config', 'G-92J9R7CT0S');
           `}
         </Script>
-
         {/* Microsoft Clarity */}
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(c,l,a,r,i,t,y){
-                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "sv9o7y58ff");
-            `,
-          }}
-        />
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "sv9o7y58ff");
+          `}
+        </Script>
       </head>
       <body className={inter.className} suppressHydrationWarning>
         {children}
