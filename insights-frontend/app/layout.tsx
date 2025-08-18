@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { cleanupCharts } from "@/lib/cleanup"
+import Script from "next/script"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -35,15 +36,20 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-          {/*  Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-92J9R7CT0S"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
+        {/* Google tag (gtag.js) */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-92J9R7CT0S"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-92J9R7CT0S');
+          `}
+        </Script>
 
-        gtag('config', 'G-92J9R7CT0S');
-        </script>
         {/* Microsoft Clarity */}
         <script
           type="text/javascript"
@@ -58,7 +64,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={inter.className} suppressHydrationWarning>{children}</body>
+      <body className={inter.className} suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   )
 }
