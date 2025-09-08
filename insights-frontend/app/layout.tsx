@@ -1,32 +1,32 @@
-import type React from "react"
-import type { Metadata, Viewport } from "next"
-import { Inter } from "next/font/google"
-import "./globals.css"
-import Script from "next/script"
+import type React from "react";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import Script from "next/script";
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Insights - Data Analysis & Visualization",
   description: "Data Visualization Application for Everyone",
-  generator: 'v0.dev',
-}
+  generator: "v0.dev",
+};
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-}
+};
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="en" className="dark">
-      <head>
+      <body className={inter.className} suppressHydrationWarning>
         {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-92J9R7CT0S"
@@ -40,6 +40,7 @@ export default function RootLayout({
             gtag('config', 'G-92J9R7CT0S');
           `}
         </Script>
+
         {/* Microsoft Clarity */}
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
@@ -50,10 +51,9 @@ export default function RootLayout({
             })(window, document, "clarity", "script", "sv9o7y58ff");
           `}
         </Script>
-      </head>
-      <body className={inter.className} suppressHydrationWarning>
+
         {children}
       </body>
     </html>
-  )
+  );
 }
